@@ -19,7 +19,8 @@
       "Bash(m generate_api_schemas:*)",
       "Bash(m makemessages:*)",
       "Bash(pnpm build:apiClient:*)",
-      "mcp__gateway__portal_codemode_execute"
+      "mcp__gateway__portal_codemode_execute",
+      "mcp__mac-bridge"
     ]
   }
 }
