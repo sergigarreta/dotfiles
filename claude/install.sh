@@ -122,4 +122,20 @@ else
   echo "claude CLI not on PATH yet — skipping amplitude MCP registration." >&2
 fi
 
+# ---------------------------------------------------------------------------
+# mac-bridge note (~/.claude/CLAUDE.md)
+# ---------------------------------------------------------------------------
+# The Mac's watcher registers the mac-bridge MCP server here over an ssh tunnel
+# (see mac-bridge/); settings.json pre-allows its tools. This adds the how-to
+# note. The marked block is replaced on each run, so re-running is safe.
+echo "Adding mac-bridge note to ~/.claude/CLAUDE.md..."
+python3 - "$CLAUDE_DIR/mac-bridge.md" <<'PY'
+import os, re, sys
+note = open(sys.argv[1]).read()
+cp = os.path.expanduser("~/.claude/CLAUDE.md")
+cur = open(cp).read() if os.path.exists(cp) else ""
+cur = re.sub(r"<!-- mac-bridge:start.*?<!-- mac-bridge:end -->\n?", "", cur, flags=re.S)
+open(cp, "w").write(cur.rstrip() + ("\n\n" if cur.strip() else "") + note)
+PY
+
 echo "Claude setup done."
